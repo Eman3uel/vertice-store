@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VÉRTICE | Moda Urbana & Sustentável</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO E MENU DE NAVEGAÇÃO -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#" class="logo" id="logoLink">
+        <span class="logo-icon">▲</span> VÉRTICE
+      </a>
+
+      <!-- Campo de Pesquisa -->
+      <div class="search-box">
+        <input type="text" id="campoBusca" placeholder="Buscar camisetas, moletons, calças...">
+        <button type="button" id="btnBuscar" aria-label="Buscar">🔍</button>
+      </div>
+
+      <!-- Botão do Carrinho -->
+      <button type="button" class="btn-cart-header" id="btnAbrirCarrinho">
+        🛒 Carrinho <span class="badge" id="contadorCarrinho">0</span>
+      </button>
+    </div>
+
+    <!-- Barra de Categorias -->
+    <nav class="nav-categorias">
+      <div class="container">
+        <ul class="lista-categorias" id="menuCategorias">
+          <li><button class="cat-btn active" data-categoria="Todos">Todos os Produtos</button></li>
+          <li><button class="cat-btn" data-categoria="Camisetas">Camisetas</button></li>
+          <li><button class="cat-btn" data-categoria="Moletons">Moletons & Jaquetas</button></li>
+          <li><button class="cat-btn" data-categoria="Calças">Calças</button></li>
+          <li><button class="cat-btn" data-categoria="Acessórios">Acessórios</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BANNER PRINCIPAL -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-tag">NOVA COLEÇÃO 2026</span>
+      <h1>Estilo urbano com consciência natural.</h1>
+      <p>Peças essenciais em algodão sustentável, modelagem moderna e conforto para o seu dia a dia.</p>
+      <a href="#vitrine" class="btn-primary">Explorar Coleção</a>
+    </div>
+  </section>
+
+  <!-- VITRINE DE PRODUTOS -->
+  <main class="container main-section" id="vitrine">
+    <div class="section-header">
+      <h2 id="tituloSecao">Todos os Produtos</h2>
+      <span id="qtdProdutos" class="qtd-info">8 produtos encontrados</span>
+    </div>
+
+    <!-- cards dos produtos -->
+    <div class="grid-produtos" id="gridProdutos"></div>
+  </main>
+
+  <!-- detalhes do produto -->
+  <div class="modal-overlay" id="modalDetalhes">
+    <div class="modal-box modal-produto">
+      <button class="modal-close" id="fecharDetalhes" aria-label="Fechar">×</button>
+      <div class="detalhes-grid" id="conteudoDetalhes">
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL LATERAL DO CARRINHO DE COMPRAS -->
+  <div class="cart-overlay" id="overlayCarrinho"></div>
+  <aside class="cart-drawer" id="painelCarrinho">
+    <div class="cart-header">
+      <h3>Seu Carrinho</h3>
+      <button class="modal-close" id="fecharCarrinho" aria-label="Fechar carrinho">×</button>
+    </div>
+
+    <div class="cart-items" id="listaCarrinho">
+      <!-- itens do carrinho -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total do Pedido:</span>
+        <strong id="valorTotalCarrinho">R$ 0,00</strong>
+      </div>
+      <button type="button" class="btn-primary btn-full" id="btnIrCheckout">Finalizar Compra</button>
+    </div>
+  </aside>
+
+  <!-- MODAL DE CHECKOUT E PAGAMENTO -->
+  <div class="modal-overlay" id="modalCheckout">
+    <div class="modal-box modal-checkout">
+      <button class="modal-close" id="fecharCheckout" aria-label="Fechar">×</button>
+
+      <!-- Formulário de Dados e Pagamento -->
+      <div id="etapaFormulario">
+        <h2>Finalizar Pedido</h2>
+        <p class="checkout-sub">Preencha seus dados para entrega e escolha a forma de pagamento.</p>
+
+        <form id="formCheckout">
+          <fieldset class="form-group-box">
+            <legend>1. Dados do Cliente</legend>
+            <div class="form-row">
+              <div class="input-group">
+                <label for="clienteNome">Nome Completo *</label>
+                <input type="text" id="clienteNome" required placeholder="Ex: João Silva">
+              </div>
+              <div class="input-group">
+                <label for="clienteEmail">E-mail *</label>
+                <input type="email" id="clienteEmail" required placeholder="joao@email.com">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- API ViaCEP -->
+          <fieldset class="form-group-box">
+            <legend>2. Endereço de Entrega</legend>
+            <div class="form-row cep-row">
+              <div class="input-group">
+                <label for="clienteCep">CEP * </label>
+                <div class="cep-input-wrap">
+                  <input type="text" id="clienteCep" maxlength="9" required placeholder="00000-000">
+                  <button type="button" id="btnBuscarCep" class="btn-secondary">Buscar CEP</button>
+                </div>
+                <small id="statusCep" class="status-cep"></small>
+              </div>
+              <div class="input-group">
+                <label for="clienteNumero">Número *</label>
+                <input type="text" id="clienteNumero" required placeholder="Ex: 123">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="clienteRua">Logradouro / Rua</label>
+                <input type="text" id="clienteRua" readonly placeholder="Preenchido pelo CEP">
+              </div>
+              <div class="input-group">
+                <label for="clienteBairro">Bairro</label>
+                <input type="text" id="clienteBairro" readonly placeholder="Preenchido pelo CEP">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="clienteCidade">Cidade</label>
+                <input type="text" id="clienteCidade" readonly placeholder="Preenchido pelo CEP">
+              </div>
+              <div class="input-group">
+                <label for="clienteUf">Estado (UF)</label>
+                <input type="text" id="clienteUf" readonly placeholder="UF">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Formas de Pagamento -->
+          <fieldset class="form-group-box">
+            <legend>3. Forma de Pagamento</legend>
+            <div class="payment-options">
+              <label class="pay-option">
+                <input type="radio" name="pagamento" value="pix" checked>
+                <span>💠 PIX (5% de desconto)</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pagamento" value="credito">
+                <span>💳 Cartão de Crédito</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pagamento" value="debito">
+                <span>🏦 Cartão de Débito</span>
+              </label>
+            </div>
+
+            <!-- Área do pagamento selecionado -->
+            <div id="detalhesPagamento" class="payment-details">
+              
+            </div>
+          </fieldset>
+
+          <div class="checkout-resumo">
+            <span>Total a pagar:</span>
+            <strong id="totalFinalCheckout">R$ 0,00</strong>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Confirmar Pagamento</button>
+        </form>
+      </div>
+
+      <!-- Confirmação da compra -->
+      <div id="etapaSucesso" class="sucesso-box hidden">
+        <div class="sucesso-icon">✅</div>
+        <h2>Pedido Realizado com Sucesso!</h2>
+        <p id="mensagemConfirmacao"></p>
+        <div class="resumo-pedido-final" id="resumoPedidoFinal"></div>
+        <button type="button" class="btn-primary" id="btnVoltarLoja">Continuar Comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong class="logo-footer">▲ VÉRTICE</strong>
+        <p>Moda urbana contemporânea.</p>
+      </div>
+      <p class="copyright">© 2026 Vértice Store. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/produtos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
